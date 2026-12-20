@@ -1,4 +1,4 @@
-extends CanvasLayer
+extends Control
 
 const JOYSTICK_RADIUS := 58.0
 var active_touch := -1
@@ -26,11 +26,11 @@ func _input(event: InputEvent) -> void:
 		_update_stick(event.position)
 
 func _is_left_control_area(point: Vector2) -> bool:
-	var viewport_size := get_viewport().get_visible_rect().size
+	var viewport_size := get_viewport_rect().size
 	return point.x < viewport_size.x * 0.48 and point.y > viewport_size.y * 0.48
 
 func _stick_center() -> Vector2:
-	var viewport_size := get_viewport().get_visible_rect().size
+	var viewport_size := get_viewport_rect().size
 	return Vector2(104.0, viewport_size.y - 104.0)
 
 func _update_stick(point: Vector2) -> void:
@@ -64,7 +64,7 @@ func _draw() -> void:
 	draw_circle(center + stick_vector * JOYSTICK_RADIUS, 22.0, Color(0.86, 0.83, 0.67, 0.78))
 	draw_string(ThemeDB.fallback_font, Vector2(20, 30), "GREENFIELD  /  MILESTONE 01", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#f1e9c9"))
 	draw_string(ThemeDB.fallback_font, Vector2(20, 52), "WASD / ARROWS OR DRAG THE JOYSTICK", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#e0e7ce"))
-	var viewport_size := get_viewport().get_visible_rect().size
+	var viewport_size := get_viewport_rect().size
 	draw_string(ThemeDB.fallback_font, Vector2(viewport_size.x - 188, viewport_size.y - 26), "EXPLORE THE CLEARING", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#f1e9c9"))
 
 func _notification(what: int) -> void:
