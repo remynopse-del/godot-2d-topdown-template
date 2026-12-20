@@ -4,17 +4,23 @@ extends CharacterBody2D
 var facing := Vector2.DOWN
 
 func _physics_process(_delta: float) -> void:
-	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	if direction.length_squared() > 1.0:
-		direction = direction.normalized()
-	if direction != Vector2.ZERO:
-		facing = direction
+	var input_direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	# Convert grid-relative input into 2:1 isometric screen-space movement.
+	var iso_direction := Vector2(
+		input_direction.x - input_direction.y,
+		(input_direction.x + input_direction.y) * 0.5
+	)
+	if iso_direction.length_squared() > 1.0:
+		iso_direction = iso_direction.normalized()
+	if iso_direction != Vector2.ZERO:
+		facing = iso_direction
 		queue_redraw()
-	velocity = direction * move_speed
+	velocity = iso_direction * move_speed
 	move_and_slide()
 
 func _draw() -> void:
-	# Pixel-style adventurer: outline, hair, face, tunic, belt and boots.
+	# Pixel adventurer with a ground shadow and a readable 3/4 silhouette.
+	draw_ellipse(Vector2(0, 8), Vector2(11, 5), Color(0.08, 0.12, 0.09, 0.42))
 	draw_rect(Rect2(-8, -11, 16, 23), Color("#26352d"))
 	draw_rect(Rect2(-6, -10, 12, 7), Color("#e6b77e"))
 	draw_rect(Rect2(-7, -12, 14, 4), Color("#593d2b"))
