@@ -1,0 +1,52 @@
+name: Browser playtest artifact
+
+on:
+  push:
+    branches:
+      - main
+      - milestone-1-mobile-prototype
+    paths:
+      - "mobile_prototype/**"
+      - ".github/workflows/mobile-prototype-browser-artifact.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: greenfield-browser-artifact
+  cancel-in-progress: true
+
+jobs:
+  browser-build:
+    name: Export downloadable browser playtest
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install Godot 4.7.2 and export templates
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.7.2
+          use-dotnet: false
+          include-templates: true
+
+      - name: Import and smoke-test project
+        run: |
+          godot --headless --editor --path mobile_prototype --quit
+          godot --headless --path mobile_prototype --quit-after 5
+
+      - name: Export browser build
+        run: |
+          mkdir -p mobile_prototype/build/web
+          godot --headless --path mobile_prototype --export-release "Web" build/web/index.html
+          touch mobile_prototype/build/web/.nojekyll
+
+      - name: Upload browser playtest artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: greenfield-milestone-1-browser-playtest
+          path: mobile_prototype/build/web
+          if-no-files-found: error
+          retention-days: 30
