@@ -88,15 +88,32 @@ func _draw() -> void:
 				center + Vector2(-TILE_HALF_WIDTH, 0)
 			])
 			draw_colored_polygon(points, grass)
-			if abs(grid_x) <= 1 or abs(grid_y) <= 1:
+
+			var on_path := abs(grid_x) <= 1 or abs(grid_y) <= 1
+			var near_spawn := abs(grid_x) <= 2 and abs(grid_y) <= 2
+			# Small deterministic ground details take their palette from the
+			# supplied dark-green fantasy pixel-art reference. They are visual
+			# dressing only: no collision, loot, or gameplay rule is implied.
+			if not on_path and not near_spawn:
+				var detail_roll := rng.randf()
+				if detail_roll < 0.15:
+					var tuft := center + Vector2(rng.randi_range(-13, 13), rng.randi_range(-7, 7))
+					draw_rect(Rect2(tuft + Vector2(-2, 0), Vector2(2, 4)), Color("#315c36"))
+					draw_rect(Rect2(tuft + Vector2(1, -2), Vector2(2, 5)), Color("#6d9a4e"))
+					draw_rect(Rect2(tuft + Vector2(4, 0), Vector2(2, 3)), Color("#477b43"))
+				elif detail_roll < 0.19:
+					var stone := center + Vector2(rng.randi_range(-12, 12), rng.randi_range(-6, 6))
+					draw_rect(Rect2(stone + Vector2(-3, 1), Vector2(7, 3)), Color("#263b32", 0.45))
+					draw_rect(Rect2(stone + Vector2(-2, -1), Vector2(5, 3)), Color("#68756a"))
+					draw_rect(Rect2(stone + Vector2(-1, -1), Vector2(2, 1)), Color("#9aa18b"))
+
+			if on_path:
 				draw_colored_polygon(points, Color("#9a794e"))
 				draw_line(center + Vector2(-20, 0), center + Vector2(20, 0), Color("#b18c5a"), 2.0)
-			elif rng.randf() < 0.12:
-				draw_rect(Rect2(center + Vector2(rng.randi_range(-10, 10), rng.randi_range(-6, 6)), Vector2(2, 3)), Color("#6a9950"))
-			if abs(grid_x) <= 2 and abs(grid_y) <= 2:
+			if near_spawn:
 				draw_colored_polygon(points, Color("#5d8b4c"))
 
-	# Dark edge accents make the playable diamond easy to read.
+	# Dark edge accents make the compact playable diamond easy to read.
 	draw_line(Vector2(0, -512), Vector2(1024, 0), Color("#254c31"), 8.0)
 	draw_line(Vector2(1024, 0), Vector2(0, 512), Color("#254c31"), 8.0)
 	draw_line(Vector2(0, 512), Vector2(-1024, 0), Color("#254c31"), 8.0)
