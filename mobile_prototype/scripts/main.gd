@@ -1,7 +1,7 @@
 extends Node2D
 
 const OBSTACLE_SCRIPT = preload("res://scripts/obstacle.gd")
-const GRID_HALF := 32
+const GRID_HALF := 16
 const TILE_HALF_WIDTH := 32.0
 const TILE_HALF_HEIGHT := 16.0
 const TREE_POSITIONS := [
@@ -73,8 +73,8 @@ func _add_wall(point_a: Vector2, point_b: Vector2) -> void:
 func _draw() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 6142026
-	for grid_y in range(-GRID_HALF, GRID_HALF):
-		for grid_x in range(-GRID_HALF, GRID_HALF):
+	for grid_y in range(-GRID_HALF + 1, GRID_HALF):
+		for grid_x in range(-GRID_HALF + 1, GRID_HALF):
 			var center := Vector2(
 				(grid_x - grid_y) * TILE_HALF_WIDTH,
 				(grid_x + grid_y) * TILE_HALF_HEIGHT
