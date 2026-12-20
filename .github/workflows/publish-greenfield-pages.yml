@@ -1,0 +1,48 @@
+name: Publish Greenfield browser playtest
+
+on:
+  workflow_run:
+    workflows: ["Mobile prototype playtests"]
+    types: [completed]
+    branches:
+      - milestone-1-mobile-prototype
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  deploy:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download browser site from completed build
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: ./pages-artifact
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: ${{ github.event.workflow_run.id }}
+
+      - name: Unpack Pages artifact
+        run: |
+          mkdir -p ./site
+          tar -xf ./pages-artifact/artifact.tar -C ./site
+
+      - name: Upload site for Pages deployment
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
