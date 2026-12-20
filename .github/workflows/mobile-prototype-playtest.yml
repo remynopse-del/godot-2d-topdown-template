@@ -44,6 +44,7 @@ jobs:
         run: |
           mkdir -p mobile_prototype/build/web
           godot --headless --path mobile_prototype --export-release "Web" mobile_prototype/build/web/index.html
+          touch mobile_prototype/build/web/.nojekyll
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
