@@ -44,7 +44,7 @@ jobs:
       - name: Export Web build
         run: |
           mkdir -p mobile_prototype/build/web
-          godot --headless --path mobile_prototype --export-release "Web" mobile_prototype/build/web/index.html
+          godot --headless --path mobile_prototype --export-release "Web" build/web/index.html
           touch mobile_prototype/build/web/.nojekyll
 
       - name: Configure GitHub Pages
@@ -116,7 +116,7 @@ jobs:
         run: |
           godot --headless --editor --path mobile_prototype --quit
           mkdir -p mobile_prototype/build/android
-          godot --headless --path mobile_prototype --export-debug "Android" mobile_prototype/build/android/Greenfield-M1.apk
+          godot --headless --path mobile_prototype --export-debug "Android" build/android/Greenfield-M1.apk
 
       - name: Upload Android APK
         uses: actions/upload-artifact@v4
