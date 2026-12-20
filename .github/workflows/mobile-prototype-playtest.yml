@@ -138,18 +138,3 @@ jobs:
           path: mobile_prototype/build/android/Greenfield-M1.apk
           if-no-files-found: error
 
-  deploy-browser-playtest:
-    name: Publish browser playtest
-    needs: web-playtest
-    if: needs.web-playtest.outputs.pages_enabled == 'true'
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
