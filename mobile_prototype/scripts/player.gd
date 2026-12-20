@@ -19,8 +19,8 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 func _draw() -> void:
-	# Pixel adventurer with a ground shadow and a readable 3/4 silhouette.
-	draw_ellipse(Vector2(0, 8), Vector2(11, 5), Color(0.08, 0.12, 0.09, 0.42))
+	_draw_ellipse(Vector2(0, 8), Vector2(11, 5), Color(0.08, 0.12, 0.09, 0.42))
+	# Pixel adventurer with a readable 3/4 silhouette.
 	draw_rect(Rect2(-8, -11, 16, 23), Color("#26352d"))
 	draw_rect(Rect2(-6, -10, 12, 7), Color("#e6b77e"))
 	draw_rect(Rect2(-7, -12, 14, 4), Color("#593d2b"))
@@ -32,3 +32,10 @@ func _draw() -> void:
 	draw_rect(Rect2(eye_x, -7, 2, 2), Color("#20252a"))
 	draw_rect(Rect2(-10, -1, 2, 7), Color("#e6b77e"))
 	draw_rect(Rect2(8, -1, 2, 7), Color("#e6b77e"))
+
+func _draw_ellipse(center: Vector2, radii: Vector2, color: Color) -> void:
+	var points := PackedVector2Array()
+	for i in range(16):
+		var angle := TAU * float(i) / 16.0
+		points.append(center + Vector2(cos(angle) * radii.x, sin(angle) * radii.y))
+	draw_colored_polygon(points, color)
