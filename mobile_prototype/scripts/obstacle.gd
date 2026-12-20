@@ -1,10 +1,12 @@
 extends StaticBody2D
 
 func _ready() -> void:
+	z_index = 0
 	queue_redraw()
 
 func _draw() -> void:
-	# Trunk and layered canopy, deliberately drawn on a pixel grid.
+	# Shadow and layered canopy; the trunk collision stays near the ground.
+	draw_ellipse(Vector2(0, 9), Vector2(23, 9), Color(0.06, 0.1, 0.07, 0.38))
 	draw_rect(Rect2(-6, -2, 12, 22), Color("#573d2a"))
 	draw_rect(Rect2(-18, -22, 36, 24), Color("#214d32"))
 	draw_rect(Rect2(-15, -29, 30, 17), Color("#2d663b"))
