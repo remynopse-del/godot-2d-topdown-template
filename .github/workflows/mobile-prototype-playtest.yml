@@ -69,7 +69,7 @@ jobs:
           java-version: "17"
 
       - name: Install Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Install Godot 4.7.2 and export templates
         uses: chickensoft-games/setup-godot@v2
