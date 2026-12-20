@@ -21,6 +21,8 @@ jobs:
   web-playtest:
     name: Export browser playtest
     runs-on: ubuntu-latest
+    outputs:
+      pages_enabled: ${{ steps.pages.outcome == 'success' }}
     permissions:
       contents: read
       pages: write
@@ -47,12 +49,13 @@ jobs:
           godot --headless --path mobile_prototype --export-release "Web" build/web/index.html
           touch mobile_prototype/build/web/.nojekyll
 
-      - name: Configure GitHub Pages
+      - name: Configure GitHub Pages (optional)
+        id: pages
+        continue-on-error: true
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
-      - name: Upload browser playtest
+      - name: Upload browser playtest for Pages
+        if: steps.pages.outcome == 'success'
         uses: actions/upload-pages-artifact@v3
         with:
           path: mobile_prototype/build/web
@@ -130,6 +133,7 @@ jobs:
   deploy-browser-playtest:
     name: Publish browser playtest
     needs: web-playtest
+    if: needs.web-playtest.outputs.pages_enabled == 'true'
     runs-on: ubuntu-latest
     permissions:
       pages: write
