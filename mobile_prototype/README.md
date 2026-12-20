@@ -16,7 +16,12 @@ A compact, mobile-first pixel-art exploration slice built with Godot 4.7.2.
 3. Press Run.
 
 ## Browser and Android playtests
-GitHub Actions exports a browser build and an Android ARM64 debug APK on pushes to this branch. Browser and APK artifacts are attached to the workflow run. The first GitHub Pages deployment may require enabling **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+GitHub Actions exports a browser build and an Android ARM64 debug APK on pushes to this branch. Browser and APK artifacts are attached to the workflow run.
+
+- **Browser playtest (GitHub Pages):** https://remynopse-del.github.io/godot-2d-topdown-template/
+- **Actions build history:** https://github.com/remynopse-del/godot-2d-topdown-template/actions
+
+The first GitHub Pages deployment requires **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 ## Acceptance checks
 - The compact isometric map fits the collision boundary.
