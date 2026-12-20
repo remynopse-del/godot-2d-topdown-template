@@ -3,6 +3,7 @@ name: Mobile prototype playtests
 on:
   push:
     branches:
+      - main
       - milestone-1-mobile-prototype
     paths:
       - "mobile_prototype/**"
