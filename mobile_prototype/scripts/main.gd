@@ -80,7 +80,7 @@ func _draw() -> void:
 				(grid_x + grid_y) * TILE_HALF_HEIGHT
 			)
 			var shade := rng.randi_range(0, 4)
-			var grass := [Color("#477b43"), Color("#4b8146"), Color("#42753e"), Color("#508548"), Color("#477b43")][shade]
+			var grass: Color = [Color("#477b43"), Color("#4b8146"), Color("#42753e"), Color("#508548"), Color("#477b43")][shade]
 			var points := PackedVector2Array([
 				center + Vector2(0, -TILE_HALF_HEIGHT),
 				center + Vector2(TILE_HALF_WIDTH, 0),
