@@ -1,19 +1,20 @@
 extends Node2D
 
 const OBSTACLE_SCRIPT = preload("res://scripts/obstacle.gd")
-
-const WORLD_HALF_SIZE := 1024.0
-const TILE_SIZE := 32
+const GRID_HALF := 32
+const TILE_HALF_WIDTH := 32.0
+const TILE_HALF_HEIGHT := 16.0
 const TREE_POSITIONS := [
-	Vector2(-330, -245), Vector2(-245, -325), Vector2(-125, -300),
-	Vector2(150, -310), Vector2(285, -240), Vector2(365, -115),
-	Vector2(330, 205), Vector2(220, 315), Vector2(-160, 315),
-	Vector2(-330, 220), Vector2(-430, 25), Vector2(455, 35),
-	Vector2(-520, -390), Vector2(520, -390), Vector2(-540, 390),
-	Vector2(530, 390), Vector2(0, -470), Vector2(0, 470)
+	Vector2(-330, -180), Vector2(-245, -245), Vector2(-125, -220),
+	Vector2(150, -230), Vector2(285, -165), Vector2(365, -70),
+	Vector2(330, 145), Vector2(220, 220), Vector2(-160, 225),
+	Vector2(-330, 145), Vector2(-430, 15), Vector2(455, 20),
+	Vector2(-260, -370), Vector2(260, -370), Vector2(-260, 370),
+	Vector2(260, 370), Vector2(0, -430), Vector2(0, 430)
 ]
 
 func _ready() -> void:
+	y_sort_enabled = true
 	_setup_input_actions()
 	_spawn_obstacles()
 	_spawn_world_bounds()
@@ -43,55 +44,60 @@ func _spawn_obstacles() -> void:
 		tree.position = tree_position
 		var collider := CollisionShape2D.new()
 		var shape := RectangleShape2D.new()
-		shape.size = Vector2(22, 20)
+		shape.size = Vector2(22, 18)
 		collider.shape = shape
-		collider.position = Vector2(0, 7)
+		collider.position = Vector2(0, 8)
 		tree.add_child(collider)
 		add_child(tree)
 
 func _spawn_world_bounds() -> void:
-	_add_wall(Vector2(0, -WORLD_HALF_SIZE), Vector2(WORLD_HALF_SIZE * 2.0, 32))
-	_add_wall(Vector2(0, WORLD_HALF_SIZE), Vector2(WORLD_HALF_SIZE * 2.0, 32))
-	_add_wall(Vector2(-WORLD_HALF_SIZE, 0), Vector2(32, WORLD_HALF_SIZE * 2.0))
-	_add_wall(Vector2(WORLD_HALF_SIZE, 0), Vector2(32, WORLD_HALF_SIZE * 2.0))
+	var corners := [
+		Vector2(0, -512), Vector2(1024, 0),
+		Vector2(0, 512), Vector2(-1024, 0)
+	]
+	for i in range(corners.size()):
+		_add_wall(corners[i], corners[(i + 1) % corners.size()])
 
-func _add_wall(wall_position: Vector2, wall_size: Vector2) -> void:
+func _add_wall(point_a: Vector2, point_b: Vector2) -> void:
 	var wall := StaticBody2D.new()
-	wall.position = wall_position
+	wall.position = (point_a + point_b) * 0.5
 	var collider := CollisionShape2D.new()
 	var shape := RectangleShape2D.new()
-	shape.size = wall_size
+	var edge := point_b - point_a
+	shape.size = Vector2(edge.length(), 24.0)
 	collider.shape = shape
+	collider.rotation = edge.angle()
 	wall.add_child(collider)
 	add_child(wall)
 
 func _draw() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 6142026
-	for y in range(-1024, 1024, TILE_SIZE):
-		for x in range(-1024, 1024, TILE_SIZE):
+	for grid_y in range(-GRID_HALF, GRID_HALF):
+		for grid_x in range(-GRID_HALF, GRID_HALF):
+			var center := Vector2(
+				(grid_x - grid_y) * TILE_HALF_WIDTH,
+				(grid_x + grid_y) * TILE_HALF_HEIGHT
+			)
 			var shade := rng.randi_range(0, 4)
-			var grass := Color("#477b43")
-			if shade == 1:
-				grass = Color("#4b8146")
-			elif shade == 2:
-				grass = Color("#42753e")
-			elif shade == 3:
-				grass = Color("#508548")
-			draw_rect(Rect2(x, y, TILE_SIZE, TILE_SIZE), grass)
-			if rng.randf() < 0.18:
-				draw_rect(Rect2(x + rng.randi_range(4, 25), y + rng.randi_range(5, 25), 2, 4), Color("#6a9950"))
+			var grass := [Color("#477b43"), Color("#4b8146"), Color("#42753e"), Color("#508548"), Color("#477b43")][shade]
+			var points := PackedVector2Array([
+				center + Vector2(0, -TILE_HALF_HEIGHT),
+				center + Vector2(TILE_HALF_WIDTH, 0),
+				center + Vector2(0, TILE_HALF_HEIGHT),
+				center + Vector2(-TILE_HALF_WIDTH, 0)
+			])
+			draw_colored_polygon(points, grass)
+			if abs(grid_x) <= 1 or abs(grid_y) <= 1:
+				draw_colored_polygon(points, Color("#9a794e"))
+				draw_line(center + Vector2(-20, 0), center + Vector2(20, 0), Color("#b18c5a"), 2.0)
+			elif rng.randf() < 0.12:
+				draw_rect(Rect2(center + Vector2(rng.randi_range(-10, 10), rng.randi_range(-6, 6)), Vector2(2, 3)), Color("#6a9950"))
+			if abs(grid_x) <= 2 and abs(grid_y) <= 2:
+				draw_colored_polygon(points, Color("#5d8b4c"))
 
-	# Two broad dirt trails meet at the starting clearing.
-	draw_rect(Rect2(-WORLD_HALF_SIZE, -58, WORLD_HALF_SIZE * 2.0, 116), Color("#9a794e"))
-	draw_rect(Rect2(-58, -WORLD_HALF_SIZE, 116, WORLD_HALF_SIZE * 2.0), Color("#9a794e"))
-	for x in range(-992, 1024, 32):
-		draw_rect(Rect2(x, -18, 14, 3), Color("#b18c5a"))
-	for y in range(-992, 1024, 32):
-		draw_rect(Rect2(-18, y, 3, 14), Color("#b18c5a"))
-
-	# A small clearing around the spawn point.
-	draw_rect(Rect2(-82, -82, 164, 164), Color("#568449"))
-	draw_rect(Rect2(-76, -76, 152, 152), Color("#5d8b4c"))
-	draw_rect(Rect2(-WORLD_HALF_SIZE, -WORLD_HALF_SIZE, WORLD_HALF_SIZE * 2.0, 8), Color("#254c31"))
-	draw_rect(Rect2(-WORLD_HALF_SIZE, WORLD_HALF_SIZE - 8, WORLD_HALF_SIZE * 2.0, 8), Color("#254c31"))
+	# Dark edge accents make the playable diamond easy to read.
+	draw_line(Vector2(0, -512), Vector2(1024, 0), Color("#254c31"), 8.0)
+	draw_line(Vector2(1024, 0), Vector2(0, 512), Color("#254c31"), 8.0)
+	draw_line(Vector2(0, 512), Vector2(-1024, 0), Color("#254c31"), 8.0)
+	draw_line(Vector2(-1024, 0), Vector2(0, -512), Color("#254c31"), 8.0)
