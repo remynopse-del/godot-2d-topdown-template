@@ -2,6 +2,7 @@ extends Node2D
 
 const OBSTACLE_SCRIPT = preload("res://scripts/obstacle.gd")
 const WAYSTONE_SCRIPT = preload("res://scripts/interactable.gd")
+const NPC_SCRIPT = preload("res://scripts/ambient_npc.gd")
 const GRID_HALF := 16
 const TILE_HALF_WIDTH := 32.0
 const TILE_HALF_HEIGHT := 16.0
@@ -20,6 +21,7 @@ func _ready() -> void:
 	_spawn_obstacles()
 	_spawn_world_bounds()
 	_spawn_waystone()
+	_spawn_ambient_npc()
 	queue_redraw()
 
 func _setup_input_actions() -> void:
@@ -46,6 +48,12 @@ func _spawn_waystone() -> void:
 	waystone.set_script(WAYSTONE_SCRIPT)
 	waystone.position = Vector2(88, 0)
 	add_child(waystone)
+
+func _spawn_ambient_npc() -> void:
+	var npc := Node2D.new()
+	npc.set_script(NPC_SCRIPT)
+	npc.position = Vector2(-150, 34)
+	add_child(npc)
 
 func _spawn_obstacles() -> void:
 	for tree_position in TREE_POSITIONS:
