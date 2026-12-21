@@ -21,7 +21,7 @@ Reviewed source contents:
 
 The pack's Scene Overview is the composition reference: connected outdoor stone routes, stepped masonry platforms, wall faces, stairs, gates, ruins, small landmarks, trees, scattered props and strong ground shadows. Greenfield will use an original forest-ruin layout rather than copy the sample scene pixel-for-pixel.
 
-The asset pack is a Unity-oriented pack; Greenfield uses Godot. Import only the PNG texture assets required by the map. Do not import the Unity package or any Unity runtime code. Preserve pixel scale and nearest-neighbour filtering. Confirm the pack's redistribution/attribution terms before publishing the source PNGs in a public repository; until then, keep source textures in a controlled asset branch or encode them as build inputs outside public releases.
+The asset pack is a Unity-oriented pack; Greenfield uses Godot. Import only the PNG texture assets required by the map. Do not import the Unity package or any Unity runtime code. Preserve pixel scale and nearest-neighbour filtering. The creator's itch.io licence permits free/commercial project use and modification, but explicitly prohibits redistribution or resale of the pack. Therefore, do not commit the source PNGs, Unity package, or extracted atlas files to this public repository. They may be used as integrated game content in the finished game. Keep source files in the user's local project or a private asset store/repository; the public CI pipeline needs a secure private asset-delivery step before it can export builds containing them. Creator listing: https://cainos.itch.io/pixel-art-top-down-basic.
 
 ## Important coordinate decision
 
@@ -92,3 +92,14 @@ Other user repositories were not added as runtime dependencies because they conc
 ## Current status
 
 Repository inventory and asset-pack review completed. The coordinate conversion and asset-atlas integration are the next implementation stage. The map is not yet converted or validated in-game.
+
+
+## Integration status and constraints
+
+- The user-supplied ZIP was recovered from the latest Gmail message and unpacked for inspection in the current working session.
+- The pack contains all expected texture atlases and the sample scene overview. The source textures are available locally for analysis, but are not committed to the public GitHub repository because the creator's licence prohibits redistribution.
+- The current project repository is public. Do not upload the pack's raw or extracted PNGs, Unity package, or standalone sprite sheets to it.
+- To make reproducible public CI builds with these textures, use a private asset repository or another authenticated asset store and a repository secret/token in Actions. The source code can remain public while the asset store stays private.
+- The user-owned `map-anything` repository is a computer-vision 3D reconstruction project, not a 2D tilemap dependency; do not add it to the runtime.
+- `godot` is the engine source fork and not needed as a project submodule.
+- `Pixel-Art-Renderer-Pro` has a conflicting README/licence declaration (MIT versus GPL-3.0); do not integrate until resolved.
