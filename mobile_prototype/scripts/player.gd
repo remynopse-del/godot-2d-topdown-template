@@ -88,8 +88,7 @@ func _update_nearby_interactable() -> void:
 
 func _draw() -> void:
 	# Ground shadow remains separate so Y-sorting follows the player's feet.
-	if player_sprite == null:
-		_draw_ellipse(Vector2(0, 8), Vector2(11, 5), Color(0.08, 0.12, 0.09, 0.42))
+	_draw_ellipse(Vector2(0, 8), Vector2(11, 5), Color(0.08, 0.12, 0.09, 0.42))
 
 
 func _draw_ellipse(center: Vector2, radii: Vector2, color: Color) -> void:
