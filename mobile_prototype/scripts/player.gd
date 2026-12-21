@@ -5,6 +5,7 @@ extends CharacterBody2D
 var facing := Vector2.DOWN
 var is_moving := false
 var animation_time := 0.0
+var nearby_interactable: Node2D
 
 
 func _physics_process(delta: float) -> void:
@@ -28,6 +29,22 @@ func _physics_process(delta: float) -> void:
 
 	velocity = iso_direction * move_speed
 	move_and_slide()
+	_update_nearby_interactable()
+
+	if Input.is_action_just_pressed("interact") and nearby_interactable != null:
+		nearby_interactable.interact()
+
+
+func _update_nearby_interactable() -> void:
+	nearby_interactable = null
+	var nearest_distance := 76.0
+	for candidate in get_tree().get_nodes_in_group("interactables"):
+		if not is_instance_valid(candidate):
+			continue
+		var distance := global_position.distance_to(candidate.global_position)
+		if distance < nearest_distance:
+			nearest_distance = distance
+			nearby_interactable = candidate
 
 
 func _draw() -> void:
