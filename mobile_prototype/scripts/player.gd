@@ -6,6 +6,34 @@ var facing := Vector2.DOWN
 var is_moving := false
 var animation_time := 0.0
 var nearby_interactable: Node2D
+var player_sprite: Sprite2D
+
+
+func _ready() -> void:
+	_load_player_sprite()
+
+
+func _load_player_sprite() -> void:
+	var encoded_file := FileAccess.open("res://assets/player_spritesheet.png.b64", FileAccess.READ)
+	if encoded_file == null:
+		push_warning("Player spritesheet data was not found; using fallback drawing.")
+		return
+	var png_bytes := Marshalls.base64_to_raw(encoded_file.get_as_text().strip_edges())
+	encoded_file.close()
+	var sprite_image := Image.new()
+	var image_error := sprite_image.load_png_from_buffer(png_bytes)
+	if image_error != OK:
+		push_warning("Player spritesheet data could not be decoded; using fallback drawing.")
+		return
+	player_sprite = Sprite2D.new()
+	player_sprite.name = "PlayerSprite"
+	player_sprite.texture = ImageTexture.create_from_image(sprite_image)
+	player_sprite.hframes = 4
+	player_sprite.vframes = 4
+	player_sprite.frame = 0
+	player_sprite.position = Vector2(0, -15)
+	player_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	add_child(player_sprite)
 
 
 func _physics_process(delta: float) -> void:
@@ -21,11 +49,9 @@ func _physics_process(delta: float) -> void:
 	var moving_now := iso_direction.length_squared() > 0.001
 	if moving_now:
 		facing = iso_direction
-		animation_time += delta * 10.0
-
-	if moving_now != is_moving or moving_now:
-		is_moving = moving_now
-		queue_redraw()
+		animation_time += delta
+	is_moving = moving_now
+	_update_sprite_frame()
 
 	velocity = iso_direction * move_speed
 	move_and_slide()
@@ -33,6 +59,19 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("interact") and nearby_interactable != null:
 		nearby_interactable.interact()
+
+
+func _update_sprite_frame() -> void:
+	if player_sprite == null:
+		queue_redraw()
+		return
+	var direction_row := 0
+	if absf(facing.x) > absf(facing.y):
+		direction_row = 2 if facing.x > 0.0 else 1
+	else:
+		direction_row = 3 if facing.y < 0.0 else 0
+	var walk_frame := int(floor(animation_time * 8.0)) % 4 if is_moving else 0
+	player_sprite.frame = direction_row * 4 + walk_frame
 
 
 func _update_nearby_interactable() -> void:
@@ -48,29 +87,9 @@ func _update_nearby_interactable() -> void:
 
 
 func _draw() -> void:
-	_draw_ellipse(Vector2(0, 8), Vector2(11, 5), Color(0.08, 0.12, 0.09, 0.42))
-
-	# A small procedural pixel walk cycle keeps the placeholder readable
-	# until the final character spritesheet is ready.
-	var stride := int(round(sin(animation_time) * 2.0)) if is_moving else 0
-	var lift := 1 if is_moving and sin(animation_time) > 0.0 else 0
-	var arm_swing := int(round(sin(animation_time + PI) * 1.0)) if is_moving else 0
-
-	# Pixel adventurer with a readable 3/4 silhouette.
-	draw_rect(Rect2(-8, -11, 16, 23), Color("#26352d"))
-	draw_rect(Rect2(-6, -10, 12, 7), Color("#e6b77e"))
-	draw_rect(Rect2(-7, -12, 14, 4), Color("#593d2b"))
-	draw_rect(Rect2(-8, -3, 16, 10), Color("#3d6d9a"))
-	draw_rect(Rect2(-8, 4, 16, 3), Color("#d6b45f"))
-
-	# Alternate the feet and arms by a few pixels for a compact walk cycle.
-	draw_rect(Rect2(-6 + stride, 7 - lift, 5, 5), Color("#49352d"))
-	draw_rect(Rect2(2 - stride, 7 - (1 - lift), 5, 5), Color("#49352d"))
-
-	var eye_x := 2.0 if facing.x >= 0.0 else -4.0
-	draw_rect(Rect2(eye_x, -7, 2, 2), Color("#20252a"))
-	draw_rect(Rect2(-10, -1 + arm_swing, 2, 7), Color("#e6b77e"))
-	draw_rect(Rect2(8, -1 - arm_swing, 2, 7), Color("#e6b77e"))
+	# Ground shadow remains separate so Y-sorting follows the player's feet.
+	if player_sprite == null:
+		_draw_ellipse(Vector2(0, 8), Vector2(11, 5), Color(0.08, 0.12, 0.09, 0.42))
 
 
 func _draw_ellipse(center: Vector2, radii: Vector2, color: Color) -> void:
