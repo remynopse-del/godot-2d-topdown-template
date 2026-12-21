@@ -1,43 +1,35 @@
 # Art and design resources discovered in Gmail
 
-This file records the user's supplied visual and design references. The full source policy is in [SOURCE_AUTHORITY_AND_VISUAL_DIRECTION.md](SOURCE_AUTHORITY_AND_VISUAL_DIRECTION.md).
+See [SOURCE_AUTHORITY_AND_VISUAL_DIRECTION.md](SOURCE_AUTHORITY_AND_VISUAL_DIRECTION.md) for source authority and gameplay-rule boundaries.
 
-## Primary source use
+## Primary visual references
 
-- LAW (remynopse-del/-LAW-Dungeon) governs executable rules. Visual effects must not imply unverified ability effects or mechanics.
-- The System (remynopse-del/PROJECT-SYSTEM) informs deterministic world simulation, NPC/world activity and source tracking; it remains a separate codebase.
-- Gmail attachments and messages are the primary source pool for the user's chosen visual references, sprite direction, environment, map, lighting and world-building material.
+- Gmail image `PixelArtus_com.jpeg`: compact fantasy encounter composition, readable silhouettes, dark green ground palette, ground shadows and selective warm light.
+- Gmail image `160c9bdacfa426bc341fc07a150480ac.jpg`: terrain silhouettes, small character scale, chunky props and strong shadows.
+- Gmail image `1590f5940db44eb72258558de761fee6.jpg`: broader world and biome composition.
+- These are visual references only; do not copy screenshot pixels into the game.
 
-## Pixel-art gameplay references
+## Greenfield terrain implementation
 
-- Gmail image 160c9bdacfa426bc341fc07a150480ac.jpg: desert environment, small readable character scale, chunky terrain silhouettes, high-contrast props and shadows.
-- Gmail image PixelArtus_com.jpeg: top-down fantasy encounter composition, readable character silhouettes, clustered figures, dark green ground palette, ground shadows and selective warm light.
-- Gmail video videoplayback.mp4 (about 4 minutes): top-down action-combat reference with enemy telegraphs/health bars, loot drops and consumable pickups.
-- Treat screenshots and video frames as visual/gameplay references only. Do not copy third-party screenshots or video frames into the game.
+- `scripts/terrain_map.gd` builds three independent Godot 4 TileMapLayer nodes: Ground, Paths and GroundDetails.
+- The atlas is generated deterministically at runtime as a small pixel texture, so the prototype has no third-party tile-pack redistribution dependency.
+- Tiles use a 64×32 diamond grid and nearest-neighbour filtering. The map remains 30×30 cells; the current milestone does not expand the playable area.
+- Grass, shadowed grass, dirt path and mixed grass/stone tiles are separate atlas variants. The path is generated with a deterministic gentle bend and a short cross-path.
+- Trees retain low trunk collision, separate ground shadows and a layered canopy so the player can sort around their bases.
 
-## Player character sprite — Greenfield prototype
+## Player sprite
 
-- A generated original 4-direction pixel-art adventurer spritesheet is stored as base64 text at `assets/player_spritesheet.png.b64` so it remains portable through text-only repository tooling.
-- The runtime decodes the PNG into an ImageTexture; no external image importer or binary asset upload is required.
-- Atlas layout: 4 columns × 4 rows, 32×32 pixels per frame. Rows are down/front, left, right and up/back; each row contains four animation frames.
-- The sheet is a prototype character design, not a final likeness or final art lock. Compare it against the Gmail references during playtests and refine silhouette, palette, scale and frame consistency before expanding the asset set.
+- `assets/player_spritesheet.png.b64` stores the generated 128×128 PNG as base64 text for the text-only repository workflow.
+- It is a 4-column × 4-row atlas of 32×32 frames. Rows: down/front, left, right and up/back. Four frames per direction.
+- Runtime decodes the PNG into an ImageTexture and uses nearest-neighbour filtering.
+- The current character is still a prototype design; tune silhouette, animation timing, palette and foot placement through actual browser and Android playtests before locking the art.
 
-## Japanese City Free Version — GuttyKreum
+## Asset-pack note
 
-- Gmail attachment: GuttyKreum_JapaneseCity_Freev1.zip.
-- Contains a 1920×768 tilemap preview and 379 individual static PNG tiles, each 32×32.
-- The creator describes the pack as a Japanese-themed isometric city set.
-- It may be useful for a later town/market test if it fits the confirmed setting and art direction.
-- Keep the original ZIP and extracted source PNGs out of this public repository. The creator's itch.io licence permits use in monetized and non-monetized media products but prohibits redistribution of the asset pack or derivatives outside the media product and prohibits allowing users to extract them for reuse.
-- Listing and licence: https://guttykreum.itch.io/free-japanese-city-game-assets
+The Gmail attachment `GuttyKreum_JapaneseCity_Freev1.zip` is a 1920×768 preview plus 379 32×32 tiles. It is a Japanese-themed isometric city set, so it is not used in this forest clearing. Its creator permits use in media products but restricts redistribution of the pack/derivatives and extraction by end users. Keep its source archive and extracted originals out of this public repository. Listing/licence: https://guttykreum.itch.io/free-japanese-city-game-assets
 
-## LitRPG and world-building research
+## Art workflow research
 
-- Gmail attachment: Write a LitRPG: A Player-Friendly Guide to Creating Narrative Dungeon Crawls, Discovery Quests, Rescue Missions and More.
-- Gmail attachment SOURCE.md: the existing He Who Fights with Monsters research ledger. It distinguishes book canon, official/secondary/community sources, inference and unconfirmed material; the corpus audit is incomplete.
-- Use the guide for general craft principles such as consistent world consequences, meaningful choices, and progression with consequences. It does not override LAW.
-- Use the book/source ledger for atmosphere and lore only where the project explicitly adopts those references. Keep book observations distinct from LAW-verified executable rules.
-
-## Current prototype compatibility
-
-The current Greenfield prototype is a compact 2:1 isometric clearing in Godot 4.7.2. Its map footprint remains deliberately small for browser and Android playtesting. Its procedural grass and trees use the Gmail reference images for palette, silhouettes, prop density and lighting rather than copying the images directly.
+- [Pixelorama](https://github.com/remynopse-del/Pixelorama) is the preferred dedicated pixel-art editor to investigate for tiles and animation.
+- [Pixelorama-MCP](https://github.com/remynopse-del/Pixelorama-MCP) is an MIT-licensed AI-assisted drawing bridge, subject to a compatible running Pixelorama installation.
+- The current game uses native Godot TileMapLayer and Sprite2D; no new external runtime addon is required.
