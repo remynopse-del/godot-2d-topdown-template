@@ -55,3 +55,19 @@ This is a review of the user's accessible GitHub repositories plus targeted GitH
 - Keep the Android and browser exports in CI. A code change is not considered delivered until the relevant build succeeds.
 - APK signature verification in CI is not the same as confirming installation on the user's phone.
 - The user's `agent-workforce` README currently says worker execution is disabled and all tasks require approval. Treat it as a task-control prototype, not an active 100-agent coding team.
+
+
+## Open-world longevity and lore research (2026-12-21)
+
+New project documents:
+- [Open-world longevity research and Greenfield design plan](OPEN_WORLD_LONGEVITY_RESEARCH.md)
+- [World lore bible and source integration](WORLD_LORE_BIBLE.md)
+- [Original Greenfield world codex data](data/lore/world_codex.json)
+
+The design research now incorporates peer-reviewed open-world exploration research, University of York work on self-pacing and player goals, developer interviews on curiosity and persistent world consequences, and replayability design analysis. The chosen direction is content density over map acreage, player-led pacing, curiosity-led landmarks, persistent consequences, contextual encounters, and small-region depth before expansion.
+
+The PROJECT-SYSTEM source inventory has advanced beyond the older Gmail SOURCE.md: Book 1 has notes for all 113 numbered chapters (reconciliation remains); Book 2 has sequential review notes for 76 chapters (reconciliation remains); Book 3 has first-pass notes for 69 chapters and eight epilogues (reconciliation remains). The old ledger must be reconciled against newer progress records before declaring any volume complete. Later Gmail inventory notes also report Books 5, 7, 8 and 9 in a separate attachment batch; verify those exact source files and ledgers before using them.
+
+The first original Greenfield lore seed is stored as draft codex data. It adapts broad ideas—an observing interface, magical ecology, resource traces, old routes, institutions and layered discoveries—into original names and concise original descriptions. These entries are not HWFWM canon and do not execute mechanics. Exact HWFWM facts remain in the separate source research, while LAW remains the only authority for executable gameplay rules.
+
+The current milestone remains map/player visual quality. The codex file is a content foundation; a player-facing journal/codex interface and environmental clue placements are deferred until the map and sprite are approved.
