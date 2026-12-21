@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "world_id": "greenfield",
+  "status": "draft",
+  "authority_note": "Original Greenfield game-design lore. Not HWFWM canon and not LAW-verified mechanics.",
+  "entries": [
+    {
+      "id": "region.verdant_reach",
+      "title": "The Verdant Reach",
+      "category": "region",
+      "summary": "A forested frontier threaded with old stone routes. The paths are older than the settlements that now depend on them, and some no longer agree with the maps kept by local travellers.",
+      "evidence_class": "game_design",
+      "source_refs": ["HWFWM Book 1, Chapter 1: altered geography and unexplored map as inspiration"],
+      "spoiler_level": 0,
+      "discovery_method": "regional_map",
+      "gameplay_effects": [],
+      "status": "draft"
+    },
+    {
+      "id": "system.quiet_ledger",
+      "title": "The Quiet Ledger",
+      "category": "system",
+      "summary": "A disembodied world interface that records discoveries and consequential changes. It speaks only through brief written notices when something warrants attention. Its knowledge is limited to what it can observe or verify.",
+      "evidence_class": "game_design",
+      "source_refs": ["HWFWM Book 1, Chapters 1-2: interface, map, inventory and quest presentation as inspiration", "User PROJECT-SYSTEM design requirements"],
+      "spoiler_level": 0,
+      "discovery_method": "system_first_contact",
+      "gameplay_effects": [],
+      "status": "draft"
+    },
+    {
+      "id": "history.veilfall",
+      "title": "The Veilfall",
+      "category": "history",
+      "summary": "An old event remembered differently by different communities. Some accounts speak of a change in the world's magical climate; others describe routes and ruins becoming difficult to chart. No surviving account is accepted as the complete explanation.",
+      "evidence_class": "game_design",
+      "source_refs": ["HWFWM Book 1, Chapter 1: unfamiliar world and altered geography as inspiration", "Original Greenfield setting concept"],
+      "spoiler_level": 1,
+      "discovery_method": "journal_fragment",
+      "gameplay_effects": [],
+      "status": "draft"
+    },
+    {
+      "id": "ecology.resonance_fields",
+      "title": "Resonance Fields",
+      "category": "ecology",
+      "summary": "The unseen magical conditions of a place vary from region to region. Local plants, stones and creatures show subtle signs of those differences, though the causes and limits are not fully understood.",
+      "evidence_class": "game_design",
+      "source_refs": ["HWFWM Book 3, research notes on magical saturation and magical density; exact source locators retained in PROJECT-SYSTEM chapter/index records"],
+      "spoiler_level": 1,
+      "discovery_method": "environmental_observation",
+      "gameplay_effects": [],
+      "status": "draft"
+    },
+    {
+      "id": "landmark.waystones",
+      "title": "Waystones",
+      "category": "landmark",
+      "summary": "Weathered stone markers stand beside paths that no longer appear on every map. Their markings preserve fragments of routes, names and events, but their builders and original purpose remain unknown.",
+      "evidence_class": "game_design",
+      "source_refs": ["HWFWM Book 1, Chapters 1-4: map-led exploration and hidden-location discovery as design inspiration", "Original Greenfield setting concept"],
+      "spoiler_level": 0,
+      "discovery_method": "inspect_landmark",
+      "gameplay_effects": [],
+      "status": "draft"
+    },
+    {
+      "id": "resource.heartshards",
+      "title": "Heartshards",
+      "category": "resource_lore",
+      "summary": "Some supernatural creatures leave behind a durable residue that can be studied, traded or used by skilled practitioners. Not every creature leaves one, and the reasons are still debated.",
+      "evidence_class": "game_design",
+      "source_refs": ["HWFWM Book 1, Chapters 2 and 6-7: monster-derived materials and magical resources as inspiration"],
+      "spoiler_level": 1,
+      "discovery_method": "field_notes",
+      "gameplay_effects": [],
+      "status": "draft"
+    },
+    {
+      "id": "institution.wayfarers_compact",
+      "title": "The Wayfarers' Compact",
+      "category": "institution",
+      "summary": "A loose network of guides, surveyors and local wardens who exchange route knowledge and disagree about how dangerous places and supernatural resources should be managed.",
+      "evidence_class": "game_design",
+      "source_refs": ["HWFWM Books 1-3: institutions, adventurer organisations and resource markets as broad design inspiration"],
+      "spoiler_level": 1,
+      "discovery_method": "local_notice_or_npc",
+      "gameplay_effects": [],
+      "status": "draft"
+    },
+    {
+      "id": "mystery.clearing_map_mismatch",
+      "title": "The Map That Does Not Agree",
+      "category": "regional_mystery",
+      "summary": "The markings on the old waystone do not match the route drawn on the oldest local map. Nearby growth is subtly different around the carved stones. The mismatch is real; its cause is not yet known.",
+      "evidence_class": "game_design",
+      "source_refs": ["Current Greenfield prototype clearing and waystone landmark", "HWFWM Book 1, Chapter 1: unexplored map and altered geography as inspiration"],
+      "spoiler_level": 0,
+      "discovery_method": "inspect_waystone",
+      "gameplay_effects": [],
+      "status": "draft"
+    }
+  ]
+}
