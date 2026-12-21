@@ -15,3 +15,8 @@ addons/Todo_Manager/todo.cfg
 
 .vscode/
 .DS_Store
+# Licensed external asset packs must stay out of this public fork.
+/private_assets/
+/assets_source/
+*.unitypackage
+*-source-assets.zip
