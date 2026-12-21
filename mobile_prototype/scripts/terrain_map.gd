@@ -10,6 +10,7 @@ var path_layer: TileMapLayer
 var detail_layer: TileMapLayer
 
 func _ready() -> void:
+	y_sort_enabled = true
 	_build_layers()
 
 func _build_layers() -> void:
