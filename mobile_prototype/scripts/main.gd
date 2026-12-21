@@ -61,10 +61,13 @@ func _spawn_ambient_npc() -> void:
 	add_child(npc)
 
 func _spawn_obstacles() -> void:
-	for tree_position in TREE_POSITIONS:
+	for tree_index in range(TREE_POSITIONS.size()):
+		var tree_position: Vector2 = TREE_POSITIONS[tree_index]
 		var tree := StaticBody2D.new()
 		tree.set_script(OBSTACLE_SCRIPT)
 		tree.position = tree_position
+		var tree_scale := [0.92, 1.0, 1.08][tree_index % 3]
+		tree.scale = Vector2.ONE * tree_scale
 		var collider := CollisionShape2D.new()
 		var shape := RectangleShape2D.new()
 		shape.size = Vector2(22, 18)
