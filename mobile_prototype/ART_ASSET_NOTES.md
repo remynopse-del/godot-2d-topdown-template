@@ -15,6 +15,13 @@ This file records the user's supplied visual and design references. The full sou
 - Gmail video videoplayback.mp4 (about 4 minutes): top-down action-combat reference with enemy telegraphs/health bars, loot drops and consumable pickups.
 - Treat screenshots and video frames as visual/gameplay references only. Do not copy third-party screenshots or video frames into the game.
 
+## Player character sprite — Greenfield prototype
+
+- A generated original 4-direction pixel-art adventurer spritesheet is stored as base64 text at `assets/player_spritesheet.png.b64` so it remains portable through text-only repository tooling.
+- The runtime decodes the PNG into an ImageTexture; no external image importer or binary asset upload is required.
+- Atlas layout: 4 columns × 4 rows, 32×32 pixels per frame. Rows are down/front, left, right and up/back; each row contains four animation frames.
+- The sheet is a prototype character design, not a final likeness or final art lock. Compare it against the Gmail references during playtests and refine silhouette, palette, scale and frame consistency before expanding the asset set.
+
 ## Japanese City Free Version — GuttyKreum
 
 - Gmail attachment: GuttyKreum_JapaneseCity_Freev1.zip.
@@ -33,4 +40,4 @@ This file records the user's supplied visual and design references. The full sou
 
 ## Current prototype compatibility
 
-The current Greenfield prototype is a compact 2:1 isometric clearing in Godot 4.7.2. Its map footprint remains deliberately small for browser and Android playtesting. The current map uses procedural placeholder grass and trees; the Gmail reference images guide palette, silhouettes, prop density and lighting rather than being copied into the build.
+The current Greenfield prototype is a compact 2:1 isometric clearing in Godot 4.7.2. Its map footprint remains deliberately small for browser and Android playtesting. Its procedural grass and trees use the Gmail reference images for palette, silhouettes, prop density and lighting rather than copying the images directly.
