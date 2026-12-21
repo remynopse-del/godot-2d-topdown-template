@@ -1,6 +1,7 @@
 extends Node2D
 
 const OBSTACLE_SCRIPT = preload("res://scripts/obstacle.gd")
+const WAYSTONE_SCRIPT = preload("res://scripts/interactable.gd")
 const GRID_HALF := 16
 const TILE_HALF_WIDTH := 32.0
 const TILE_HALF_HEIGHT := 16.0
@@ -18,6 +19,7 @@ func _ready() -> void:
 	_setup_input_actions()
 	_spawn_obstacles()
 	_spawn_world_bounds()
+	_spawn_waystone()
 	queue_redraw()
 
 func _setup_input_actions() -> void:
@@ -29,6 +31,8 @@ func _setup_input_actions() -> void:
 	_add_key_action("move_up", KEY_UP)
 	_add_key_action("move_down", KEY_S)
 	_add_key_action("move_down", KEY_DOWN)
+	_add_key_action("interact", KEY_E)
+	_add_key_action("interact", KEY_SPACE)
 
 func _add_key_action(action_name: String, keycode: Key) -> void:
 	if not InputMap.has_action(action_name):
@@ -36,6 +40,12 @@ func _add_key_action(action_name: String, keycode: Key) -> void:
 	var event := InputEventKey.new()
 	event.physical_keycode = keycode
 	InputMap.action_add_event(action_name, event)
+
+func _spawn_waystone() -> void:
+	var waystone := Node2D.new()
+	waystone.set_script(WAYSTONE_SCRIPT)
+	waystone.position = Vector2(88, 0)
+	add_child(waystone)
 
 func _spawn_obstacles() -> void:
 	for tree_position in TREE_POSITIONS:
@@ -91,9 +101,7 @@ func _draw() -> void:
 
 			var on_path := abs(grid_x) <= 1 or abs(grid_y) <= 1
 			var near_spawn := abs(grid_x) <= 2 and abs(grid_y) <= 2
-			# Small deterministic ground details take their palette from the
-			# supplied dark-green fantasy pixel-art reference. They are visual
-			# dressing only: no collision, loot, or gameplay rule is implied.
+			# Deterministic decorative details based on the Gmail visual reference.
 			if not on_path and not near_spawn:
 				var detail_roll := rng.randf()
 				if detail_roll < 0.15:
