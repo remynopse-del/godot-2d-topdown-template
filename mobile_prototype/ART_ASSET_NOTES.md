@@ -33,3 +33,12 @@ The Gmail attachment `GuttyKreum_JapaneseCity_Freev1.zip` is a 1920×768 preview
 - [Pixelorama](https://github.com/remynopse-del/Pixelorama) is the preferred dedicated pixel-art editor to investigate for tiles and animation.
 - [Pixelorama-MCP](https://github.com/remynopse-del/Pixelorama-MCP) is an MIT-licensed AI-assisted drawing bridge, subject to a compatible running Pixelorama installation.
 - The current game uses native Godot TileMapLayer and Sprite2D; no new external runtime addon is required.
+
+
+## Current map refinement milestone
+
+- The original hand-drawn `_draw()` terrain pass has been replaced by three runtime-generated `TileMapLayer` layers: ground, path and ground details.
+- The 30×30 map footprint is unchanged. The main path now bends gently through the clearing, with a short cross-path and deterministic grass/stone accents.
+- Trees now have three deterministic canopy size variants while retaining their trunk collision and low ground shadows.
+- Godot 4.7's `TileSet.TILE_SHAPE_ISOMETRIC` and `TileSet.TILE_LAYOUT_DIAMOND_RIGHT` are used for the 2:1 tile grid.
+- The generated in-chat forest screenshot is a visual direction board only; it is not included as a game asset. Avoid importing its UI or invented HP/MP values as gameplay.
