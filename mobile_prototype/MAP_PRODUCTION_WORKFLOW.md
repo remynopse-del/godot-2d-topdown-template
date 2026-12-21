@@ -103,3 +103,19 @@ Repository inventory and asset-pack review completed. The coordinate conversion 
 - The user-owned `map-anything` repository is a computer-vision 3D reconstruction project, not a 2D tilemap dependency; do not add it to the runtime.
 - `godot` is the engine source fork and not needed as a project submodule.
 - `Pixel-Art-Renderer-Pro` has a conflicting README/licence declaration (MIT versus GPL-3.0); do not integrate until resolved.
+
+
+## Verified source measurements and build checkpoint (2026-12-21)
+
+The latest Gmail attachment was re-read and unpacked for direct inspection. Measured source dimensions:
+
+- Scene Overview: 1200×1200 RGBA.
+- Grass and stone-ground atlases: 256×256 RGBA each.
+- Wall, plant, plant-shadow, props, prop-shadow and structure atlases: 512×512 RGBA each.
+- Included player sheet: 128×128 RGBA.
+
+Visual inspection confirms the source scene is an orthogonal 3/4 top-down ruin environment: irregular flagstone routes connect a central open court to raised wall terraces, stairs, gates, a circular upper landmark, a well-like feature, tree clusters, graves/markers and scattered storage props. Greenfield's layout should use this as a density and composition reference, not as a scene to copy. The existing 2:1 isometric prototype is still not converted; atlas dimensions alone are not enough to assume a tile cell size. The next implementation pass must inspect tile boundaries and pivot/anchor conventions before defining the Godot TileSet.
+
+### CI verification checkpoint
+
+Commit `9717e6931495321fbccf37f1efc13d32516787b4` completed GitHub Actions run `50704358737` successfully. Both jobs passed: Godot 4.7.2 headless import/smoke test and Web export; Android ARM64 APK export plus signature, zipalign and package metadata verification. Artifacts were created from that exact commit: browser artifact `17396699796` and Android artifact `17396974041`. These are valid playable builds of the current isometric prototype, not the forthcoming orthogonal asset integration.
