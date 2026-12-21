@@ -31,7 +31,7 @@ func _load_player_sprite() -> void:
 	player_sprite.hframes = 4
 	player_sprite.vframes = 4
 	player_sprite.frame = 0
-	player_sprite.position = Vector2(0, -15)
+	player_sprite.position = Vector2(0, -16)
 	player_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(player_sprite)
 
@@ -87,13 +87,7 @@ func _update_nearby_interactable() -> void:
 
 
 func _draw() -> void:
-	# Ground shadow remains separate so Y-sorting follows the player's feet.
-	_draw_ellipse(Vector2(0, 8), Vector2(11, 5), Color(0.08, 0.12, 0.09, 0.42))
-
-
-func _draw_ellipse(center: Vector2, radii: Vector2, color: Color) -> void:
-	var points := PackedVector2Array()
-	for i in range(16):
-		var angle := TAU * float(i) / 16.0
-		points.append(center + Vector2(cos(angle) * radii.x, sin(angle) * radii.y))
-	draw_colored_polygon(points, color)
+	# Pixel-stepped ground shadow anchors the sprite to the terrain.
+	draw_rect(Rect2(-9, 6, 18, 5), Color(0.08, 0.12, 0.09, 0.34))
+	draw_rect(Rect2(-7, 5, 14, 5), Color(0.08, 0.12, 0.09, 0.42))
+	draw_rect(Rect2(-4, 5, 8, 3), Color(0.08, 0.12, 0.09, 0.28))
