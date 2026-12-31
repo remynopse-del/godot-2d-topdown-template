@@ -1,11 +1,11 @@
 ; Greenfield - Milestone 1
-; Godot 4.7.x, GDScript, pixel-art top-down prototype.
+; Godot 4.7.x, GDScript, 2:1 diamond-isometric pixel-art prototype.
 
 config_version=5
 
 [application]
 config/name="Greenfield - Isometric Test Map"
-config/description="Small mobile-first pixel-art isometric exploration map."
+config/description="Mobile-first 2:1 diamond-isometric fantasy forest exploration prototype."
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
@@ -16,7 +16,7 @@ window/size/window_width_override=960
 window/size/window_height_override=540
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-window/handheld/orientation=0
+window/handheld/orientation=1
 
 [rendering]
 renderer/rendering_method="gl_compatibility"
