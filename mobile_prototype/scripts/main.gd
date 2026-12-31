@@ -1,6 +1,7 @@
 extends Node2D
 
 const OBSTACLE_SCRIPT = preload("res://scripts/obstacle.gd")
+const DETAIL_SCRIPT = preload("res://scripts/forest_detail.gd")
 const WAYSTONE_SCRIPT = preload("res://scripts/interactable.gd")
 const NPC_SCRIPT = preload("res://scripts/ambient_npc.gd")
 const TERRAIN_SCRIPT = preload("res://scripts/terrain_map.gd")
@@ -12,11 +13,22 @@ const TREE_POSITIONS := [
 	Vector2(-260, -370), Vector2(260, -370), Vector2(-260, 370),
 	Vector2(260, 370), Vector2(0, -430), Vector2(0, 430)
 ]
+const DETAIL_PLACEMENTS := [
+	Vector2(-410, -150), Vector2(-365, -90), Vector2(-300, -300),
+	Vector2(-220, -315), Vector2(-95, -290), Vector2(80, -300),
+	Vector2(195, -310), Vector2(390, -210), Vector2(420, -115),
+	Vector2(390, 95), Vector2(285, 285), Vector2(125, 320),
+	Vector2(-80, 300), Vector2(-290, 290), Vector2(-410, 190),
+	Vector2(-500, 40), Vector2(490, 40), Vector2(-70, -125),
+	Vector2(125, -100), Vector2(245, 60), Vector2(-245, 95),
+	Vector2(-180, 15), Vector2(10, 180), Vector2(170, 170)
+]
 
 func _ready() -> void:
 	y_sort_enabled = true
 	_setup_input_actions()
 	_spawn_terrain()
+	_spawn_ground_details()
 	_spawn_obstacles()
 	_spawn_world_bounds()
 	_spawn_waystone()
@@ -60,11 +72,22 @@ func _spawn_ambient_npc() -> void:
 	npc.position = Vector2(-150, 34)
 	add_child(npc)
 
+func _spawn_ground_details() -> void:
+	for index in range(DETAIL_PLACEMENTS.size()):
+		var detail := Node2D.new()
+		detail.set_script(DETAIL_SCRIPT)
+		detail.position = DETAIL_PLACEMENTS[index]
+		detail.detail_type = index % 4
+		detail.detail_seed = index * 31 + 7
+		detail.z_index = -2
+		add_child(detail)
+
 func _spawn_obstacles() -> void:
 	for tree_index in range(TREE_POSITIONS.size()):
 		var tree_position: Vector2 = TREE_POSITIONS[tree_index]
 		var tree := StaticBody2D.new()
 		tree.set_script(OBSTACLE_SCRIPT)
+		tree.tree_variant = tree_index % 3
 		tree.position = tree_position
 		var tree_scale := [0.92, 1.0, 1.08][tree_index % 3]
 		tree.scale = Vector2.ONE * tree_scale
