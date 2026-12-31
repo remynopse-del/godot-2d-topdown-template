@@ -18,8 +18,8 @@ func _ready() -> void:
 
 func _build_layers() -> void:
 	var tile_set := _make_tile_set()
-	water_layer = _make_layer("LakeWater", tile_set, -22)
-	ground_layer = _make_layer("Ground", tile_set, -21)
+	water_layer = _make_layer("LakeWater", tile_set, -21)
+	ground_layer = _make_layer("Ground", tile_set, -22)
 	shore_layer = _make_layer("Shoreline", tile_set, -20)
 	path_layer = _make_layer("WornPaths", tile_set, -19)
 	add_child(water_layer)
