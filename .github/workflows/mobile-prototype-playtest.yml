@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - milestone-1-mobile-prototype
+      - feature/greenfield-forest-map-art
     paths:
       - "mobile_prototype/**"
       - ".github/workflows/mobile-prototype-playtest.yml"
